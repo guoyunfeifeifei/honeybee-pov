@@ -97,6 +97,17 @@ More frames: `screenshots/03-hive-entrance.jpg`, `08-sunflower-macro.jpg`, `12-u
 
 ---
 
+## Square film — 1080 × 1080, 24 s, English only
+
+A nine-shot, 24-second square film cut from this English edition: **First Light → The Way Out → Lift-off → A Different Sky → The Landing → 137.5° → Homecoming → The Waggle Dance → Honey Light**. It is rendered deterministically from `film.html` (frame-by-frame capture), scored with a procedural 24-second soundtrack and encoded as H.264 High / yuv420p / BT.709 + AAC 48 kHz stereo at −16 LUFS.
+
+- **Storyboard:** [video/storyboard.md](video/storyboard.md) · **board:** [video/storyboard.jpg](video/storyboard.jpg) · **poster:** [video/poster.jpg](video/poster.jpg) · **contact sheet:** [video/contact-sheet.jpg](video/contact-sheet.jpg) · **notes & QA:** [video/README.md](video/README.md)
+- **Final MP4 (local only, not committed):** `video/final/honeybee-pov-1080x1080-24s.mp4` — 1080 × 1080, 24 fps, 24.0 s, 576 frames, 69.59 MB, 16/16 QA checks pass, 0 CJK characters.
+
+![Storyboard](video/storyboard.jpg)
+
+---
+
 ## How it is built
 
 ```text

@@ -3,3 +3,11 @@ dist
 docs/.vite
 *.log
 .DS_Store
+
+# large film intermediates — kept local only (final MP4 is 69.59 MB)
+video/frames/
+video/preview/
+video/qa/still_*.jpg
+video/audio/*.wav
+video/final/*.mp4
+video/render_log.txt
