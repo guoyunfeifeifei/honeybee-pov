@@ -1,0 +1,25 @@
+{
+  "name": "honeybee-pov-en",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/run-vite.mjs --host 127.0.0.1 --port 5174 --strictPort",
+    "build": "node scripts/build-pages.mjs",
+    "preview": "node scripts/run-vite.mjs preview --host 127.0.0.1 --port 4174 --strictPort",
+    "shots": "node scripts/shots.mjs",
+    "test:interaction": "node scripts/interaction-test.mjs",
+    "bench": "node scripts/fps.mjs",
+    "deploy": "node scripts/build-pages.mjs"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.1.0",
+    "@fontsource/manrope": "^5.1.0",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.49.1",
+    "vite": "^6.0.7"
+  },
+  "description": "APIS - Honeybee POV: a real-time, fully procedural honeybee first-person world in Three.js (English edition)."
+}

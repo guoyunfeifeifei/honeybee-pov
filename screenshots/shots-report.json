@@ -1,0 +1,210 @@
+{
+  "desktop": {
+    "label": "desktop",
+    "initMs": 14557,
+    "timings": {
+      "textures": 3121,
+      "meadow": 1220,
+      "hive": 336,
+      "warmup": 6717,
+      "boot": 12558,
+      "firstFrame": 12568,
+      "warmupSecondary": 5959
+    },
+    "logs": [],
+    "results": [
+      {
+        "out": "00-cover.jpg",
+        "id": "sunflower",
+        "p": 0.275,
+        "playing": false,
+        "vision": "compound",
+        "pins": []
+      },
+      {
+        "out": "01-hive-amber.jpg",
+        "id": "hive",
+        "p": 0.29,
+        "playing": false,
+        "vision": "natural",
+        "pins": []
+      },
+      {
+        "out": "02-hive-compound.jpg",
+        "id": "hive",
+        "p": 0.29,
+        "playing": false,
+        "vision": "compound",
+        "pins": []
+      },
+      {
+        "out": "03-hive-entrance.jpg",
+        "id": "hive",
+        "p": 0.855,
+        "playing": false,
+        "vision": "natural",
+        "pins": []
+      },
+      {
+        "out": "04-meadow-lavender.jpg",
+        "id": "meadow",
+        "p": 0.335,
+        "playing": false,
+        "vision": "natural",
+        "pins": []
+      },
+      {
+        "out": "05-meadow-golden.jpg",
+        "id": "meadow",
+        "p": 0.655,
+        "playing": false,
+        "vision": "natural",
+        "pins": []
+      },
+      {
+        "out": "06-meadow-bee-vision.jpg",
+        "id": "meadow",
+        "p": 0.655,
+        "playing": false,
+        "vision": "compound",
+        "pins": []
+      },
+      {
+        "out": "07-sunflower-approach.jpg",
+        "id": "sunflower",
+        "p": 0.27,
+        "playing": false,
+        "vision": "natural",
+        "pins": []
+      },
+      {
+        "out": "08-sunflower-macro.jpg",
+        "id": "sunflower",
+        "p": 0.62,
+        "playing": false,
+        "vision": "natural",
+        "pins": []
+      },
+      {
+        "out": "09-sunflower-bee-vision.jpg",
+        "id": "sunflower",
+        "p": 0.62,
+        "playing": false,
+        "vision": "compound",
+        "pins": []
+      },
+      {
+        "out": "10-honey-macro.jpg",
+        "id": "honey",
+        "p": 0.8,
+        "playing": false,
+        "vision": "natural",
+        "pins": []
+      },
+      {
+        "out": "11-honey-dance.jpg",
+        "id": "honey",
+        "p": 0.63,
+        "playing": false,
+        "vision": "natural",
+        "pins": []
+      },
+      {
+        "out": "12-ui-hive.jpg",
+        "id": "hive",
+        "p": 0.25726,
+        "playing": true,
+        "vision": "compound",
+        "pins": [
+          "Hexagonal cells"
+        ]
+      },
+      {
+        "out": "13-ui-meadow.jpg",
+        "id": "meadow",
+        "p": 0.68508,
+        "playing": true,
+        "vision": "natural",
+        "pins": [
+          "Sunflower"
+        ]
+      },
+      {
+        "out": "14-ui-sunflower.jpg",
+        "id": "sunflower",
+        "p": 0.54646,
+        "playing": true,
+        "vision": "natural",
+        "pins": [
+          "Disc florets"
+        ]
+      },
+      {
+        "out": "15-ui-honey.jpg",
+        "id": "honey",
+        "p": 0.62841,
+        "playing": true,
+        "vision": "natural",
+        "pins": [
+          "Waggle dance"
+        ]
+      }
+    ]
+  },
+  "mobile": {
+    "label": "mobile",
+    "initMs": 6634,
+    "timings": {
+      "textures": 2950,
+      "meadow": 577,
+      "hive": 71,
+      "warmup": 792,
+      "boot": 4678,
+      "firstFrame": 4690,
+      "warmupSecondary": 404
+    },
+    "logs": [],
+    "results": [
+      {
+        "out": "m00-cover.jpg",
+        "id": "sunflower",
+        "p": 0.275,
+        "playing": false,
+        "vision": "compound",
+        "pins": []
+      },
+      {
+        "out": "m01-hive.jpg",
+        "id": "hive",
+        "p": 0.30296,
+        "playing": true,
+        "vision": "compound",
+        "pins": []
+      },
+      {
+        "out": "m02-meadow.jpg",
+        "id": "meadow",
+        "p": 0.68341,
+        "playing": true,
+        "vision": "natural",
+        "pins": []
+      },
+      {
+        "out": "m03-sunflower.jpg",
+        "id": "sunflower",
+        "p": 0.58914,
+        "playing": true,
+        "vision": "natural",
+        "pins": []
+      },
+      {
+        "out": "m04-honey.jpg",
+        "id": "honey",
+        "p": 0.62783,
+        "playing": true,
+        "vision": "natural",
+        "pins": []
+      }
+    ]
+  }
+}

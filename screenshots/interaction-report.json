@@ -1,0 +1,154 @@
+{
+  "initial": {
+    "entered": false,
+    "introHidden": false,
+    "btnDisabled": false,
+    "loaderHidden": false
+  },
+  "afterEnter": {
+    "chapter": 0,
+    "index": 0,
+    "id": "hive",
+    "title": "The Hive",
+    "theme": "hive",
+    "p": 0.16507,
+    "playing": true,
+    "frozen": false,
+    "entered": true,
+    "labels": true,
+    "sound": false,
+    "vision": "compound",
+    "visionMix": 1,
+    "worldTime": 2.641,
+    "time": 2.641,
+    "fov": 43.01,
+    "cameraPos": [
+      -0.0422,
+      -0.0218,
+      0.0473
+    ],
+    "focus": 0.052,
+    "aperture": 0.0338,
+    "lookYaw": 0,
+    "lookPitch": 0,
+    "zoom": 1,
+    "ui": true,
+    "transition": false,
+    "dpr": 1,
+    "introHidden": true,
+    "uiOpacity": "1"
+  },
+  "labelsHive": {
+    "labels": true,
+    "pins": [
+      {
+        "t": "Hexagonal cells",
+        "tr": "translate3d(1131px, 710px, 0px)"
+      }
+    ]
+  },
+  "labelsMeadow": {
+    "pins": [
+      {
+        "t": "Sunflower",
+        "tr": "translate3d(707.6px, 453.3px, 0px)"
+      }
+    ]
+  },
+  "afterDrag": {
+    "lookYaw": 0.416,
+    "lookPitch": -0.08
+  },
+  "afterReset": {
+    "lookYaw": 0,
+    "lookPitch": 0,
+    "zoom": 1
+  },
+  "afterWheel": {
+    "zoom": 1.331,
+    "fov": 34.94
+  },
+  "afterPause": {
+    "playing": false,
+    "label": "Paused"
+  },
+  "afterResume": {
+    "playing": true,
+    "label": "In flight"
+  },
+  "labelsOff": {
+    "labels": false,
+    "pinsOn": 0
+  },
+  "labelsOn": {
+    "labels": true,
+    "pinsOn": 1
+  },
+  "visionNat": {
+    "vision": "natural",
+    "mix": 0.006,
+    "label": "Natural"
+  },
+  "visionBee": {
+    "vision": "compound",
+    "mix": 0.978
+  },
+  "soundOn": {
+    "sound": true,
+    "cls": "pill is-on"
+  },
+  "soundOff": {
+    "sound": false,
+    "cls": "pill"
+  },
+  "afterScrub": {
+    "chapter": 2,
+    "index": 2,
+    "id": "sunflower",
+    "title": "The Sunflower",
+    "theme": "meadow",
+    "p": 0.55281,
+    "playing": true,
+    "frozen": false,
+    "entered": true,
+    "labels": true,
+    "sound": false,
+    "vision": "compound",
+    "visionMix": 1,
+    "worldTime": 19.096,
+    "time": 48.162,
+    "fov": 32.18,
+    "cameraPos": [
+      0.8101,
+      1.8371,
+      -3.3779
+    ],
+    "focus": 0.2193,
+    "aperture": 0.0366,
+    "lookYaw": 0,
+    "lookPitch": 0,
+    "zoom": 1,
+    "ui": true,
+    "transition": false,
+    "dpr": 1,
+    "introHidden": true
+  },
+  "afterArrow": {
+    "chapter": 3,
+    "id": "honey",
+    "playing": true,
+    "transition": false,
+    "title": "Honey Light"
+  },
+  "uiHidden": {
+    "ui": false,
+    "toast": "Interface hidden · press H to restore",
+    "toastVisible": true
+  },
+  "goSunflower": {
+    "id": "sunflower",
+    "playing": true,
+    "p": 0.03882
+  },
+  "logs": []
+}

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0705" />
+  <title>APIS — Honeybee POV · A First-Person Three.js Flight</title>
+  <meta name="description" content="Honeybee POV: a real-time, fully procedural Three.js world seen through the compound eyes of a worker honeybee. Fly from the amber hive across a golden-hour meadow to a sunflower in macro, then home again. No external models, textures or audio." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="APIS — Honeybee POV" />
+  <meta property="og:description" content="A 76-second first-person flight through a worker honeybee's compound eyes — fully procedural, real-time Three.js." />
+  <meta property="og:image" content="./og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="APIS — Honeybee POV" />
+  <meta name="twitter:description" content="A 76-second first-person flight through a worker honeybee's compound eyes — fully procedural, real-time Three.js." />
+  <meta name="twitter:image" content="./og-cover.jpg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23140d07'/%3E%3Cpath d='M32 9l16 9.2v18.4L32 45.8 16 36.6V18.2z' fill='none' stroke='%23ffcf7a' stroke-width='3'/%3E%3Cpath d='M32 21l7.5 4.3v8.6L32 38.2l-7.5-4.3v-8.6z' fill='%23ffcf7a'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <canvas id="gl" aria-label="A real-time first-person 3D world seen from a honeybee's point of view"></canvas>
+  <div id="veil" aria-hidden="true"></div>
+  <div id="pins" aria-hidden="true"></div>
+
+  <!-- ===================== LOADER ===================== -->
+  <div id="loader" role="status" aria-live="polite">
+    <div class="loader-inner">
+      <div class="hexmark" aria-hidden="true">
+        <svg viewBox="0 0 72 72" width="68" height="68">
+          <g fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M36 6l13 7.5v15L36 36 23 28.5v-15z"/>
+            <path d="M23 28.5L10 36v15l13 7.5 13-7.5v-15z" opacity=".55"/>
+            <path d="M49 28.5L36 36v15l13 7.5 13-7.5V36z" opacity=".55"/>
+            <path d="M36 51l13 7.5v7.5" opacity=".25"/>
+            <path d="M36 51l-13 7.5v7.5" opacity=".25"/>
+          </g>
+          <circle cx="36" cy="21" r="5.5" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="loader-brand"><span>APIS</span><i>Honeybee POV</i></div>
+      <div class="loader-stage" id="loaderStage">Waking the colony…</div>
+      <div class="loader-bar"><i id="loaderBar"></i></div>
+      <div class="loader-meta"><span id="loaderPct">0%</span><span>LIVE PROCEDURAL WORLD · THREE.JS</span></div>
+    </div>
+  </div>
+
+  <!-- ===================== INTRO / COVER ===================== -->
+  <section id="intro" aria-label="Cover">
+    <div class="intro-shade" aria-hidden="true"></div>
+    <header class="intro-top">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="34" height="34">
+            <path d="M20 4l13.2 7.6v15.2L20 34.4 6.8 26.8V11.6z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M20 11.8l6.4 3.7v8.1L20 27.3l-6.4-3.7v-8.1z" fill="currentColor" opacity=".9"/>
+          </svg>
+        </span>
+        <span class="brand-text"><b>APIS</b><i>Honeybee POV</i></span>
+      </div>
+      <div class="intro-top-meta">A THREE.JS FIRST-PERSON STUDY <span>·</span> 2026</div>
+    </header>
+
+    <div class="intro-main">
+      <p class="intro-kicker"><i></i>THE HONEYBEE'S GAZE <span class="kicker-extra"><span>·</span> A FIRST-PERSON FLIGHT</span></p>
+      <h1 class="intro-title">
+        <span class="t-cn">Honeybee</span>
+        <span class="t-en">POV</span>
+      </h1>
+      <p class="intro-sub">See the world through the eyes of a worker honeybee —<br/>from the hive's amber dark to the last gold on a sunflower.</p>
+      <p class="intro-desc">A real-time flight across a meadow at golden hour, rendered live with Three.js. Every petal, pollen grain, wax wall, cloud and wingbeat is generated in your browser — no external models, textures or audio.</p>
+      <div class="intro-cta">
+        <button id="enterBtn" type="button">
+          <span class="cta-label">Enter the Hive</span>
+          <span class="cta-en">START THE FLIGHT</span>
+          <span class="cta-arrow" aria-hidden="true">→</span>
+        </button>
+        <div class="intro-note">A 76-second flight · four chapters<br/><span>Sound on recommended · Drag to look around</span></div>
+      </div>
+    </div>
+
+    <footer class="intro-bottom">
+      <div class="intro-facts">
+        <span><b>13,800</b> ommatidia</span>
+        <span><b>UV / blue / green</b> vision</span>
+        <span><b>1,900</b> disc florets</span>
+        <span><b>76 s</b> · four chapters</span>
+      </div>
+      <div class="intro-scroll">DRAG TO LOOK <i></i> SCROLL TO ZOOM <i></i> SPACE TO PAUSE</div>
+    </footer>
+  </section>
+
+  <!-- ===================== UI OVERLAY ===================== -->
+  <div id="ui" aria-hidden="true">
+    <div class="ui-scrim" aria-hidden="true"></div>
+    <header class="topbar">
+      <div class="brand brand--ui">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="28" height="28">
+            <path d="M20 4l13.2 7.6v15.2L20 34.4 6.8 26.8V11.6z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M20 11.8l6.4 3.7v8.1L20 27.3l-6.4-3.7v-8.1z" fill="currentColor" opacity=".9"/>
+          </svg>
+        </span>
+        <span class="brand-text"><b>APIS</b><i>Honeybee POV</i></span>
+      </div>
+      <div class="vision-status" id="visionStatus"><i></i><span id="visionStatusText">COMPOUND VISION · UV / BLUE / GREEN</span></div>
+      <nav class="pills" aria-label="View controls">
+        <button id="visionBtn" class="pill is-on" type="button" aria-pressed="true" title="Toggle compound / natural vision (V)"><span class="pill-dot"></span><span id="visionBtnLabel">Compound</span></button>
+        <button id="labelsBtn" class="pill is-on" type="button" aria-pressed="true" title="Show / hide annotations (L)"><span>Labels</span></button>
+        <button id="soundBtn" class="pill" type="button" aria-pressed="false" title="Ambient sound on / off (M)"><span>Sound</span></button>
+        <button id="fullBtn" class="pill pill--icon" type="button" aria-label="Fullscreen" title="Fullscreen (F)">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg>
+        </button>
+        <button id="hideBtn" class="pill pill--icon" type="button" aria-label="Hide interface" title="Hide interface (H)">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10h12"/></svg>
+        </button>
+      </nav>
+    </header>
+
+    <nav id="rail" class="rail" aria-label="Chapters"></nav>
+
+    <section id="caption" class="caption" aria-live="polite">
+      <div class="cap-head"><span class="cap-num" id="capNum">01</span><span class="cap-en" id="capEn">Amber Awakening</span></div>
+      <h2 class="cap-title" id="capTitle">The Hive</h2>
+      <p class="cap-desc" id="capDesc"></p>
+      <div class="cap-tags" id="capTags"></div>
+      <div class="cap-hud" id="capHud"></div>
+    </section>
+
+    <footer class="bottombar">
+      <div class="transport">
+        <button id="playBtn" type="button" aria-label="Pause">
+          <svg class="ico-pause" viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><rect x="4.5" y="3.5" width="3.6" height="13" rx="1"/><rect x="11.9" y="3.5" width="3.6" height="13" rx="1"/></svg>
+          <svg class="ico-play" viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path d="M6 3.6l11 6.4-11 6.4z"/></svg>
+        </button>
+        <div class="time"><span id="timeNow">00:00</span><i>/</i><span id="timeTotal">01:16</span></div>
+      </div>
+      <div class="track-wrap">
+        <div class="track-labels" id="trackLabels"></div>
+        <div id="track" class="track" role="slider" aria-label="Timeline" aria-valuemin="0" aria-valuemax="76" aria-valuenow="0" tabindex="0">
+          <div class="track-base"></div>
+          <div id="trackFill" class="track-fill"></div>
+          <div id="trackTicks" class="track-ticks"></div>
+          <div id="trackKnob" class="track-knob"></div>
+        </div>
+      </div>
+      <div class="hints">
+        <span id="playStateLabel">Paused</span><span class="hint-sep">·</span><span>Drag to look</span><span class="hint-sep">·</span><span>Scroll to zoom</span><span class="hint-sep">·</span><span>Space to pause</span>
+      </div>
+    </footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <div id="fatal" hidden><div><h2>WebGL 2 could not start</h2><p id="fatalMsg"></p></div></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
